@@ -1,0 +1,31 @@
+{
+  "name": "mockcard-nextjs-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A Next.js App Router app with a deliberately broken Stripe webhook route, and the tests that show how MockCard catches the double-order bug.",
+  "author": "Arixeva Labs <hello@arixevalabs.com>",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mockcard/nextjs": "^2.0.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "stripe": "^23.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

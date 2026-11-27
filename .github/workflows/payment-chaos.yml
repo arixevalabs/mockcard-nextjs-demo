@@ -1,0 +1,26 @@
+# MockCard chaos run on every push. Author: Arixeva Labs <hello@arixevalabs.com>
+#
+# The offline tests need nothing. test/mockcard-chaos.test.ts runs a real MockCard run when the secrets
+# below exist, and is skipped otherwise.
+name: Payment webhooks
+
+on: [push, pull_request]
+
+jobs:
+  chaos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Tests, including the MockCard chaos run
+        run: npm test
+        env:
+          MOCKCARD_API_KEY: ${{ secrets.MOCKCARD_API_KEY }} # a CI key
+          MOCKCARD_PROJECT_ID: ${{ vars.MOCKCARD_PROJECT_ID }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_TEST_WEBHOOK_SECRET }} # same test secret as the project
